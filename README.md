@@ -4,7 +4,7 @@
 
 | If you are… | Start here | Try this |
 | --- | --- | --- |
-| A reader | [Inspect the synthetic record](examples/record.json) | See which fields remain pending. |
+| A reader | [Read the synthetic result](#setup-and-usage) | See which fields remain pending. |
 | A developer | [Read the validator](src/record.py) | Distinguish a valid report format from evidence of a real balance. |
 | A reviewer | [Explore the project tree](docs/DIRECTORY.md) | Propose a fixture that keeps unsupported claims pending. |
 
@@ -25,8 +25,18 @@ Review the sample as written. Is ‘pending’ still unmistakable after renderin
 Python 3.10 or newer. The project uses the standard library.
 
 ```sh
-python3 src/record.py examples/record.json
+python3 src/record.py examples/record.json --explain
 ```
+
+For the supplied [fictional record](examples/record.json) the result is:
+
+```text
+pending
+slot missing
+transaction reference missing
+```
+
+Omit `--explain` for the original single-word state. These lines describe the submitted evidence; balances require independent verification.
 
 Review one treasury claim against its source. 
 
