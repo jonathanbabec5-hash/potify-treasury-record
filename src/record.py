@@ -1,7 +1,7 @@
 from urllib.parse import urlsplit
 from pathlib import Path
 import json
-import sys
+import argparse
 
 def validate(record):
     if record.get('state') not in {'pending', 'reported'}:
@@ -15,5 +15,19 @@ def validate(record):
             raise ValueError('A reported claim requires a positive slot and a transaction link')
     return record['state']
 
+def explain(record):
+    lines = [validate(record)]
+    if record.get('slot') is None:
+        lines.append('slot missing')
+    if not record.get('reference'):
+        lines.append('transaction reference missing')
+    return '\n'.join(lines)
+
+
 if __name__ == '__main__':
-    print(validate(json.loads(Path(sys.argv[1]).read_text())))
+    parser = argparse.ArgumentParser(description='Check the shape of a local treasury record.')
+    parser.add_argument('record', type=Path)
+    parser.add_argument('--explain', action='store_true', help='List missing evidence beside the state')
+    args = parser.parse_args()
+    record = json.loads(args.record.read_text(encoding='utf-8'))
+    print(explain(record) if args.explain else validate(record))
